@@ -2,7 +2,7 @@ proxy_cache_path /data/webapps/www_internal/{{ branchVars.filesFolder }}/cache l
 
 server {
         listen   80;
-        server_name {{ branchVars.domains.main }} jidelnicek.apertostudent.cz jidelnilistek.apertostudent.cz;
+        server_name {{ branchVars.domains.main }};
         charset utf-8;
 
         include /srv/webutils/nginx-conf/letsencrypt-acme.conf;
