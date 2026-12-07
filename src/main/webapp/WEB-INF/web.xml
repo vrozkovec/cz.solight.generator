@@ -28,10 +28,6 @@
 	
 	<session-config>
 		<session-timeout>60</session-timeout>
+		<tracking-mode>COOKIE</tracking-mode>
 	</session-config>
-	
-	<context-param>
-		<param-name>org.eclipse.jetty.servlet.SessionIdPathParameterName</param-name>
-		<param-value>none</param-value>
-	</context-param>
 </web-app>

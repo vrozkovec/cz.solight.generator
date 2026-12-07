@@ -17,8 +17,8 @@
 package cz.solight.generator.xmltopdf.wicket.app;
 
 import org.apache.wicket.RuntimeConfigurationType;
-import org.eclipse.jetty.ee10.servlet.SessionHandler;
-import org.eclipse.jetty.ee10.webapp.WebAppContext;
+import org.eclipse.jetty.ee11.servlet.SessionHandler;
+import org.eclipse.jetty.ee11.webapp.WebAppContext;
 import org.eclipse.jetty.http.HttpCookie;
 
 import name.berries.wicket.util.app.WicketAppUtil;

@@ -13,7 +13,7 @@ java:
    startupMemory: 256M
    maxMemory: 1G
    additionalStartupParams:
-   executable: /usr/lib/jvm/temurin-17-jdk-amd64/bin/java
+   executable: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
    
 domains:   
    main: generator.solight.cz

@@ -17,9 +17,9 @@
 
 	<properties>
 		<!-- Build settings -->
-		<java.version>17</java.version>
-		<maven.compiler.source>17</maven.compiler.source>
-		<maven.compiler.target>17</maven.compiler.target>
+		<java.version>21</java.version>
+		<maven.compiler.source>21</maven.compiler.source>
+		<maven.compiler.target>21</maven.compiler.target>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<gitBranch>master</gitBranch>
 		<projectLibrariesDir>${project.artifactId}-${gitBranch}</projectLibrariesDir>
@@ -28,12 +28,12 @@
 		<jetty.version>12.1.15</jetty.version>
 
 		<!-- Web framework -->
-		<wicket.version>10.8.0</wicket.version>
-		<wicket-bootstrap.version>7.0.14</wicket-bootstrap.version>
+		<wicket.version>11.0.0</wicket.version>
+		<wicket-bootstrap.version>8.0.1</wicket-bootstrap.version>
 		<font-awesome-5.version>5.15.4</font-awesome-5.version>
 
 		<!-- Persistence -->
-		<hibernate.jpamodelgen.version>5.6.15.Final</hibernate.jpamodelgen.version>
+		<hibernate.jpamodelgen.version>6.6.59.Final</hibernate.jpamodelgen.version>
 
 		<!-- Logging -->
 		<logback.version>1.5.24</logback.version>
@@ -56,8 +56,8 @@
 		<apache.poi.version>5.5.1</apache.poi.version>
 
 		<!-- JSON/Data -->
-		<jackson-core-version>2.20.1</jackson-core-version>
-		<jackson-annotations-version>2.20</jackson-annotations-version>
+		<jackson-core-version>2.22.4</jackson-core-version>
+		<jackson-annotations-version>2.22</jackson-annotations-version>
 		<gson.version>2.13.2</gson.version>
 		<snakeyaml.version>2.2</snakeyaml.version>
 
@@ -114,8 +114,8 @@
 			<artifactId>jetty-session</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10</groupId>
-			<artifactId>jetty-ee10-webapp</artifactId>
+			<groupId>org.eclipse.jetty.ee11</groupId>
+			<artifactId>jetty-ee11-webapp</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.jetty</groupId>
@@ -158,8 +158,8 @@
 			<artifactId>jetty-http2-client-transport</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jakarta-server</artifactId>
+			<groupId>org.eclipse.jetty.ee11.websocket</groupId>
+			<artifactId>jetty-ee11-websocket-jakarta-server</artifactId>
 		</dependency>
 
 		<!-- Web framework: Wicket -->
@@ -366,8 +366,8 @@
 				<scope>import</scope>
 			</dependency>
 			<dependency>
-				<groupId>org.eclipse.jetty.ee10</groupId>
-				<artifactId>jetty-ee10-bom</artifactId>
+				<groupId>org.eclipse.jetty.ee11</groupId>
+				<artifactId>jetty-ee11-bom</artifactId>
 				<version>${jetty.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
@@ -388,8 +388,8 @@
 				<version>${jetty.version}</version>
 			</dependency>
 			<dependency>
-				<groupId>org.eclipse.jetty.ee10</groupId>
-				<artifactId>jetty-ee10-webapp</artifactId>
+				<groupId>org.eclipse.jetty.ee11</groupId>
+				<artifactId>jetty-ee11-webapp</artifactId>
 				<version>${jetty.version}</version>
 			</dependency>
 			<dependency>
@@ -443,8 +443,8 @@
 				<version>${jetty.version}</version>
 			</dependency>
 			<dependency>
-				<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-				<artifactId>jetty-ee10-websocket-jakarta-server</artifactId>
+				<groupId>org.eclipse.jetty.ee11.websocket</groupId>
+				<artifactId>jetty-ee11-websocket-jakarta-server</artifactId>
 				<version>${jetty.version}</version>
 			</dependency>
 
@@ -866,8 +866,8 @@
 					</executions>
 					<dependencies>
 						<dependency>
-							<groupId>org.hibernate</groupId>
-							<artifactId>hibernate-jpamodelgen-jakarta</artifactId>
+							<groupId>org.hibernate.orm</groupId>
+							<artifactId>hibernate-jpamodelgen</artifactId>
 							<version>${hibernate.jpamodelgen.version}</version>
 						</dependency>
 					</dependencies>
@@ -883,7 +883,7 @@
 							<arg>-proc:none</arg>
 							<!-- <arg>-implicit:none</arg> -->
 						</compilerArgs>
-						<release>17</release>
+						<release>21</release>
 						<encoding>UTF-8</encoding>
 						<showWarnings>true</showWarnings>
 						<showDeprecation>true</showDeprecation>
