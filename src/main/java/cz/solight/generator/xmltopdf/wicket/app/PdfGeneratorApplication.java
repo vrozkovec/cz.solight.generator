@@ -2,11 +2,13 @@ package cz.solight.generator.xmltopdf.wicket.app;
 
 import org.apache.wicket.Application;
 import org.apache.wicket.guice.GuiceComponentInjector;
+import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.head.filter.JavaScriptFilteredIntoFooterHeaderResponse;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.protocol.http.WebApplication;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.resource.UrlResourceReference;
+import org.apache.wicket.resource.JQueryMigrateResourceReference;
 import org.apache.wicket.settings.ExceptionSettings;
 import org.apache.wicket.util.lang.Bytes;
 import org.slf4j.Logger;
@@ -84,6 +86,10 @@ public class PdfGeneratorApplication extends WebApplication
 			new UrlResourceReference(Url.parse("https://cdn.jsdelivr.net/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js")));
 		Bootstrap.install(this, settings);
 		getHeaderResponseDecorators().add(response -> new JavaScriptFilteredIntoFooterHeaderResponse(response, "footer-container"));
+		// shortcut: jquery-migrate because wicket-bootstrap's fileinput.js calls functions jQuery 4
+		// removed, drop it when a wicket-bootstrap release is clean
+		getHeaderContributorListeners()
+			.add(response -> response.render(JavaScriptHeaderItem.forReference(JQueryMigrateResourceReference.get())));
 
 
 		/***************************************************

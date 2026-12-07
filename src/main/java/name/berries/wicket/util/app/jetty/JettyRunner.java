@@ -27,7 +27,7 @@ import javax.management.MBeanServer;
 import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.util.lang.Args;
 import org.apache.wicket.util.string.Strings;
-import org.eclipse.jetty.ee11.servlet.DefaultServlet;
+import org.eclipse.jetty.ee11.servlet.ResourceServlet;
 import org.eclipse.jetty.ee11.servlet.ServletHolder;
 import org.eclipse.jetty.ee11.servlet.SessionHandler;
 import org.eclipse.jetty.ee11.webapp.WebAppContext;
@@ -325,15 +325,13 @@ public abstract class JettyRunner
 				return;
 		}
 		String staticPath = resource.toExternalForm();
-		ServletHolder resourceServlet = new ServletHolder(DefaultServlet.class);
+		ServletHolder resourceServlet = new ServletHolder(ResourceServlet.class);
 		resourceServlet.setInitParameter("dirAllowed", "false");
-		resourceServlet.setInitParameter("resourceBase", staticPath);
-		resourceServlet.setInitParameter("pathInfoOnly", "true");
+		resourceServlet.setInitParameter("baseResource", staticPath);
 
 		if (WicketAppUtil.localMode())
 		{
 			resourceServlet.setInitParameter("cacheControl", "no-cache");
-			resourceServlet.setInitParameter("useFileMappedBuffer", "false");
 			resourceServlet.setInitParameter("etags", "true");
 		}
 
